@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Search "{{ query }}" - Script Shelf{% endblock %}
+{% block content %}
+<h1>Search results for "{{ query }}"</h1>
+{% if hits %}
+    <ul class="search-results">
+        {% for hit in hits %}
+            <li>
+                <span class="tag tag--{{ hit.kind }}">{{ hit.kind }}</span>
+                {% if hit.kind == 'script' %}
+                    <a href="/scripts/{{ hit.id }}">{{ hit.title }}</a>
+                {% elif hit.kind == 'production' %}
+                    <a href="/productions/{{ hit.id }}">{{ hit.title }}</a>
+                {% elif hit.kind == 'playwright' %}
+                    <span>{{ hit.title }}</span>
+                {% else %}
+                    <span>{{ hit.title }}</span>
+                {% endif %}
+                {% if hit.subtitle %}<small>{{ hit.subtitle }}</small>{% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="muted">No results found.</p>
+{% endif %}
+{% endblock %}

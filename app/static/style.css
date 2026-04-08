@@ -1,0 +1,253 @@
+/* Script Shelf - oversized, calm, and optimised for users who are new to
+   computers. Large hit targets, generous line height, no hover tricks. */
+
+:root {
+    --ink: #1c1c1e;
+    --ink-muted: #55555a;
+    --canvas: #fbfaf7;
+    --accent: #8c2a2a;
+    --rule: #e5e2d9;
+    --radius: 6px;
+    --font: "Georgia", "Times New Roman", serif;
+    --font-sans: -apple-system, system-ui, "Helvetica Neue", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--canvas);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+}
+
+a:hover {
+    border-bottom-width: 2px;
+}
+
+h1, h2, h3 {
+    font-family: var(--font);
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+h1 { font-size: 2.25rem; margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; margin: 2rem 0 0.75rem; }
+
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--rule);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.topbar__brand {
+    font-family: var(--font);
+    font-size: 1.5rem;
+    border: none;
+}
+
+.topbar__search {
+    flex: 1;
+    display: flex;
+    gap: 0.5rem;
+    min-width: 280px;
+}
+
+.topbar__search input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    font-size: 1.125rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+}
+
+.topbar__search button {
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.topbar__nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.page {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.page__lead {
+    font-size: 1.125rem;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+}
+
+.page__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.tile {
+    display: block;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+}
+
+.tile h2 {
+    margin-top: 0;
+}
+
+.records {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 1rem;
+}
+
+.records th,
+.records td {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+}
+
+.records th {
+    font-weight: 600;
+    background: #faf7ef;
+}
+
+.meta {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 0.5rem 1rem;
+    margin: 1.5rem 0;
+}
+
+.meta dt {
+    font-weight: 600;
+    color: var(--ink-muted);
+}
+
+.meta dd { margin: 0; }
+
+.muted { color: var(--ink-muted); }
+
+.link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.link-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.form {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+}
+
+.form label {
+    display: grid;
+    gap: 0.25rem;
+    font-weight: 600;
+}
+
+.form input,
+.form select,
+.form textarea {
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    font-family: inherit;
+}
+
+.form fieldset {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1rem;
+}
+
+.cast-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+
+.search-results {
+    list-style: none;
+    padding: 0;
+}
+
+.search-results li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: #eee;
+    color: var(--ink-muted);
+}
+
+.tag--script { background: #f6e8d8; color: #6b4420; }
+.tag--production { background: #e8f0f6; color: #2b4d6a; }
+.tag--playwright { background: #f0e8f6; color: #4b2b6a; }
+.tag--person { background: #e8f6ec; color: #2b6a40; }

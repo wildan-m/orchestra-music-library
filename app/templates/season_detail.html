@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ season.name }} - Script Shelf{% endblock %}
+{% block content %}
+<article class="record-detail">
+    <header>
+        <h1>{{ season.name }}</h1>
+        <p class="record-detail__by">{{ season.year_start }}-{{ season.year_end }}{% if season.venue %} - {{ season.venue }}{% endif %}</p>
+    </header>
+    <section>
+        <h2>Productions</h2>
+        <ul class="link-list">
+            {% for p in season.productions %}
+                <li>
+                    <a href="/productions/{{ p.id }}">{{ p.title }}</a>
+                    {% if p.script %} - {{ p.script.title }}{% endif %}
+                </li>
+            {% else %}
+                <li class="muted">No productions in this season yet.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</article>
+{% endblock %}

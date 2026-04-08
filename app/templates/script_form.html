@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Add a script - Script Shelf{% endblock %}
+{% block content %}
+<h1>Add a script</h1>
+<form class="form" action="/scripts" method="post">
+    <label>Title <input name="title" required></label>
+    <label>Language <input name="original_language" value="English"></label>
+    <label>Genre <input name="genre"></label>
+
+    <label>Playwright
+        <select name="playwright_id">
+            <option value="">-</option>
+            {% for pw in playwrights %}
+                <option value="{{ pw.id }}">{{ pw.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Publisher / rights holder
+        <select name="publisher_id">
+            <option value="">-</option>
+            {% for pub in publishers %}
+                <option value="{{ pub.id }}">{{ pub.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Shelf location
+        <select name="shelf_location_id">
+            <option value="">-</option>
+            {% for shelf in shelves %}
+                <option value="{{ shelf.id }}">{{ shelf.code }}{% if shelf.label %} ({{ shelf.label }}){% endif %}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Cast min <input type="number" name="cast_size_min"></label>
+    <label>Cast max <input type="number" name="cast_size_max"></label>
+    <label>Running time (minutes) <input type="number" name="runtime_minutes"></label>
+    <label>Synopsis <textarea name="synopsis" rows="5"></textarea></label>
+
+    <button type="submit" class="button">Save script</button>
+</form>
+{% endblock %}

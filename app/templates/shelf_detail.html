@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Shelf {{ location.code }} - Script Shelf{% endblock %}
+{% block content %}
+<h1>Shelf {{ location.code }}</h1>
+{% if location.label %}<p class="muted">{{ location.label }}</p>{% endif %}
+<h2>Scripts at this location</h2>
+<ul class="link-list">
+    {% for script in location.scripts %}
+        <li><a href="/scripts/{{ script.id }}">{{ script.title }}</a>{% if script.playwright %} - {{ script.playwright.name }}{% endif %}</li>
+    {% else %}
+        <li class="muted">No scripts assigned to this shelf.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

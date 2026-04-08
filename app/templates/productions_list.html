@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Productions - Script Shelf{% endblock %}
+{% block content %}
+<div class="page__header">
+    <h1>Productions</h1>
+    <a class="button" href="/productions/new">Log a production</a>
+</div>
+<table class="records">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Script</th>
+            <th>Opens</th>
+            <th>Season</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in productions %}
+            <tr>
+                <td><a href="/productions/{{ p.id }}">{{ p.title }}</a></td>
+                <td>{% if p.script %}<a href="/scripts/{{ p.script.id }}">{{ p.script.title }}</a>{% else %}-{% endif %}</td>
+                <td>{{ p.opening_date or '-' }}</td>
+                <td>{% if p.season %}<a href="/seasons/{{ p.season.id }}">{{ p.season.name }}</a>{% else %}-{% endif %}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">No productions recorded.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

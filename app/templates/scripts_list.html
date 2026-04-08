@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Scripts - Script Shelf{% endblock %}
+{% block content %}
+<div class="page__header">
+    <h1>Scripts</h1>
+    <a class="button" href="/scripts/new">Add a script</a>
+</div>
+<table class="records">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Playwright</th>
+            <th>Shelf</th>
+            <th>Genre</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for script in scripts %}
+        <tr>
+            <td><a href="/scripts/{{ script.id }}">{{ script.title }}</a></td>
+            <td>{{ script.playwright.name if script.playwright else '-' }}</td>
+            <td>{{ script.shelf_location.code if script.shelf_location else '-' }}</td>
+            <td>{{ script.genre or '-' }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4">No scripts catalogued yet. Add the first one.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}New production - Script Shelf{% endblock %}
+{% block content %}
+<h1>Log a production</h1>
+<form class="form" action="/productions" method="post">
+    <label>Title <input name="title" required></label>
+
+    <label>Script
+        <select name="script_id">
+            <option value="">-</option>
+            {% for s in scripts %}
+                <option value="{{ s.id }}">{{ s.title }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Season
+        <select name="season_id">
+            <option value="">-</option>
+            {% for season in seasons %}
+                <option value="{{ season.id }}">{{ season.name }} ({{ season.year_start }}-{{ season.year_end }})</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Opening date <input type="date" name="opening_date"></label>
+    <label>Closing date <input type="date" name="closing_date"></label>
+    <label>Notes <textarea name="notes" rows="4"></textarea></label>
+
+    <fieldset>
+        <legend>Cast</legend>
+        <p class="muted">Select up to five cast members; you can add more from the production page after saving.</p>
+        {% for i in range(5) %}
+            <div class="cast-row">
+                <select name="cast_person_ids">
+                    <option value="">-</option>
+                    {% for person in people %}
+                        <option value="{{ person.id }}">{{ person.name }}</option>
+                    {% endfor %}
+                </select>
+                <input name="cast_roles" placeholder="Role (e.g. Ophelia)">
+            </div>
+        {% endfor %}
+    </fieldset>
+
+    <button type="submit" class="button">Save production</button>
+</form>
+{% endblock %}

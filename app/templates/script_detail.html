@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ script.title }} - Script Shelf{% endblock %}
+{% block content %}
+<article class="record-detail">
+    <header>
+        <h1>{{ script.title }}</h1>
+        {% if script.playwright %}
+            <p class="record-detail__by">by {{ script.playwright.name }}</p>
+        {% endif %}
+    </header>
+
+    <dl class="meta">
+        {% if script.shelf_location %}
+            <dt>Shelf location</dt>
+            <dd><strong>{{ script.shelf_location.code }}</strong>{% if script.shelf_location.label %} - {{ script.shelf_location.label }}{% endif %}</dd>
+        {% endif %}
+        {% if script.genre %}<dt>Genre</dt><dd>{{ script.genre }}</dd>{% endif %}
+        {% if script.original_language %}<dt>Language</dt><dd>{{ script.original_language }}</dd>{% endif %}
+        {% if script.runtime_minutes %}<dt>Running time</dt><dd>{{ script.runtime_minutes }} minutes</dd>{% endif %}
+        {% if script.cast_size_min or script.cast_size_max %}
+            <dt>Cast size</dt>
+            <dd>{{ script.cast_size_min or '-' }} to {{ script.cast_size_max or '-' }}</dd>
+        {% endif %}
+        {% if script.publisher %}
+            <dt>Rights holder</dt>
+            <dd>{{ script.publisher.name }}</dd>
+        {% endif %}
+    </dl>
+
+    {% if script.synopsis %}
+        <section>
+            <h2>Synopsis</h2>
+            <p>{{ script.synopsis }}</p>
+        </section>
+    {% endif %}
+
+    <section>
+        <h2>Productions of this script</h2>
+        {% if script.productions %}
+            <ul class="link-list">
+                {% for production in script.productions %}
+                    <li><a href="/productions/{{ production.id }}">{{ production.display_reference }}</a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">This script has not been staged yet.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

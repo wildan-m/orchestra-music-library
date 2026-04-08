@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ production.title }} - Script Shelf{% endblock %}
+{% block content %}
+<article class="record-detail">
+    <header>
+        <h1>{{ production.title }}</h1>
+        <p class="record-detail__by">{{ production.display_reference }}</p>
+    </header>
+
+    <dl class="meta">
+        {% if production.script %}
+            <dt>Script</dt>
+            <dd><a href="/scripts/{{ production.script.id }}">{{ production.script.title }}</a></dd>
+        {% endif %}
+        {% if production.season %}
+            <dt>Season</dt>
+            <dd><a href="/seasons/{{ production.season.id }}">{{ production.season.name }}</a></dd>
+        {% endif %}
+        {% if production.opening_date %}<dt>Opens</dt><dd>{{ production.opening_date }}</dd>{% endif %}
+        {% if production.closing_date %}<dt>Closes</dt><dd>{{ production.closing_date }}</dd>{% endif %}
+    </dl>
+
+    <section>
+        <h2>Cast and crew</h2>
+        {% if production.people %}
+            <ul class="link-list">
+                {% for person in production.people %}
+                    <li>{{ person.name }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">No cast or crew linked yet.</p>
+        {% endif %}
+    </section>
+
+    {% if production.notes %}
+        <section>
+            <h2>Notes</h2>
+            <p>{{ production.notes }}</p>
+        </section>
+    {% endif %}
+</article>
+{% endblock %}
